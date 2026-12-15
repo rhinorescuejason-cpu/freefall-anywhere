@@ -51,7 +51,8 @@ test('LM Studio and DeepSeek Hybrid map both ollama and lmstudio to localhost:12
 
 test('Kimi CN and Qwen-VL configure openai-compatible key_envs cleanly', () => {
   const kimi = generateBundle({ os: 'windows', providerId: 'kimi-cn', clientId: 'cherry-studio' });
-  assert.match(kimi.configToml, /provider = "openai-compatible:kimi-k2\.5"/);
+  assert.match(kimi.configToml, /provider = "openai-compatible:kimi-k2\.7-code-highspeed"/);
+  assert.match(kimi.configToml, /max_tokens = 1600/);
   assert.match(kimi.configToml, /openai-compatible = "https:\/\/api\.moonshot\.cn\/v1"/);
   assert.match(kimi.configToml, /MOONSHOT_API_KEY/);
 

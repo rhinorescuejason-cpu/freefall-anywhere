@@ -26,6 +26,22 @@
 
 ---
 
+## Honest Reality Check: Freefall vs OpenAI Skydive Speed & 4 Real Pitfalls We Hit
+
+Let's be 100% transparent from real macOS testing—**open-source Freefall does NOT match OpenAI Skydive's native real-time streaming feel out of the box**, especially if you drive it step-by-step from a chat window. Here is what actually works fast and what breaks:
+
+1. **Direct Brain API (`Freefall.app` `⌃Space` or 1-shot `freefall_run_task`) >> Step-by-Step Chat Window MCP:**
+   - Driving a desktop one click at a time from a chat window (`freefall_observe` -> chat model thinks -> `freefall_act`) adds 10–30s per click and feels sluggish.
+   - **For Skydive-like speed (~0.4s–1.5s/step):** configure a **fast non-reasoning cloud Vision API** directly in Freefall's Brain (`gemini-3.1-flash-lite`, Gemini Live, OpenAI Realtime, or fast non-thinking `qwen-vl-plus`), set `max_edge = 1024`, `jpeg_quality = 60`, `decider = "local"`, and either use **`Freefall.app` directly (`⌃Space`)** or send a single **`freefall_run_task`** call so Freefall completes the whole multi-step loop locally without chat round-trips.
+2. **Real Pitfall #1 — Upstream `temperature: 0.2` Breaks Moonshot Kimi K2.5 / K2.7 / K3 (HTTP 400):**
+   - Upstream `src/freefall/providers/openai_compatible.py` hardcodes `"temperature": 0.2`, which Kimi rejects with `invalid temperature: only 1 is allowed for this model`.
+   - **Fix:** Patch line 28 to `"temperature": 1 if model.lower().startswith("kimi-") else 0.2` and set `max_tokens = 1600`. In our live test on macOS, `kimi-k2.7-code-highspeed` completed a full 8-step Chrome submission in **11.65s total** (`0.38s` first click, `1.18s` second step), though complex code editors can still trigger ~6.6s thinking chains since `thinking: disabled` is not permitted.
+3. **Real Pitfall #2 — Local 9B Models Are Private, Not Fast:**
+   - Freefall GUI `Local` hard-maps to Ollama (`:11434`), breaking LM Studio (`:1234`) until `[base_urls]` maps both `ollama` and `lmstudio`. Even once connected, a local 9B VLM (`qwen/qwen3.5-9b`) averages **~6.7s per turn**—great for 100% offline privacy tests, not for real-time speed.
+4. **Real Pitfall #3 — Use Private Single-App Mode & Don't Pixel-Click Complex Web Code Editors:**
+   - Enabling **Private mode** unlocks macOS Accessibility element IDs (`press #12`), eliminating 5px coordinate misses.
+   - For browser workflows (especially scrolling JSON/Monaco code editors), DOM automation (Playwright / Chrome DevTools MCP) or manual paste is still 10x faster and more reliable than visual pixel clicking; reserve Freefall for native desktop apps without APIs.
+
 ## Architecture: Two Ways Any Chat Box Gains Computer Use
 
 ```text
@@ -76,8 +92,8 @@ node ./bin/freefall-anywhere.mjs check-vision --provider lmstudio --model qwen/q
 | :--- | :--- | :--- | :--- | :--- |
 | `lmstudio` | LM Studio (Offline Local) | Native VLM | `qwen/qwen3.5-9b` | `http://localhost:1234/v1` (also fixes GUI `Local`) |
 | `ollama` | Ollama (Offline Local) | Native VLM | `qwen2.5vl:7b` | `http://localhost:11434/v1` |
-| `kimi-cn` | Kimi / Moonshot (CN) | Native VLM | `kimi-k2.5` | `https://api.moonshot.cn/v1` |
-| `kimi-global` | Kimi / Moonshot (Global) | Native VLM | `kimi-k2.5` | `https://api.moonshot.ai/v1` |
+| `kimi-cn` | Kimi / Moonshot (CN) | Native VLM (temp=1 fix) | `kimi-k2.7-code-highspeed` | `https://api.moonshot.cn/v1` |
+| `kimi-global` | Kimi / Moonshot (Global) | Native VLM (temp=1 fix) | `kimi-k2.7-code-highspeed` | `https://api.moonshot.ai/v1` |
 | `qwen-vl` | Alibaba DashScope (CN) | Native VLM | `qwen-vl-max` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
 | `glm-4v` | Zhipu BigModel (CN) | Native VLM | `glm-4v-plus` | `https://open.bigmodel.cn/api/paas/v4` |
 | `siliconflow` | SiliconFlow (CN) | Native VLM | `Qwen/Qwen2.5-VL-72B-Instruct` | `https://api.siliconflow.cn/v1` |

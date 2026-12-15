@@ -36,11 +36,12 @@ export const MODEL_PRESETS = {
     region: 'CN',
     visionMode: 'native-vlm',
     freefallVendor: 'openai-compatible',
-    defaultModel: 'kimi-k2.5',
-    altModels: ['moonshot-v1-8k-vision-preview', 'moonshot-v1-32k-vision-preview'],
+    defaultModel: 'kimi-k2.7-code-highspeed',
+    altModels: ['kimi-k3.1-pro-highspeed', 'kimi-k3', 'kimi-k2.5'],
     baseUrl: 'https://api.moonshot.cn/v1',
     apiKeyEnv: 'MOONSHOT_API_KEY',
-    notes: 'Uses Moonshot OpenAI-compatible vision endpoint (`api.moonshot.cn/v1`). Enable Private mode when using cloud models.',
+    notes:
+      'Moonshot CN vision endpoint (api.moonshot.cn/v1). Real-world note: Kimi K2.5/K2.7/K3 require temperature=1 (patch upstream openai_compatible.py from 0.2 to 1) and reasoning models need max_tokens=1600. Simple clicks run in 0.38–1.2s; complex screens trigger ~6s reasoning.',
   },
   'kimi-global': {
     id: 'kimi-global',
@@ -48,11 +49,12 @@ export const MODEL_PRESETS = {
     region: 'Global',
     visionMode: 'native-vlm',
     freefallVendor: 'openai-compatible',
-    defaultModel: 'kimi-k2.5',
-    altModels: ['moonshot-v1-8k-vision-preview'],
+    defaultModel: 'kimi-k2.7-code-highspeed',
+    altModels: ['kimi-k3.1-pro-highspeed', 'kimi-k2.5'],
     baseUrl: 'https://api.moonshot.ai/v1',
     apiKeyEnv: 'MOONSHOT_API_KEY',
-    notes: 'Uses Moonshot Global OpenAI-compatible vision endpoint (`api.moonshot.ai/v1`).',
+    notes:
+      'Moonshot Global vision endpoint (api.moonshot.ai/v1). Requires temperature=1 patch in upstream Freefall openai_compatible.py for Kimi K2.5/K2.7/K3.',
   },
   'qwen-vl': {
     id: 'qwen-vl',
