@@ -1,0 +1,38 @@
+{
+  "name": "freefall-anywhere",
+  "version": "0.1.0",
+  "description": "Zero-dependency universal model & cross-platform (macOS + Windows) configurator, vision checker, and MCP bridge kit for walidboulanouar/freefall — bring Kimi, Qwen-VL, GLM-4V, DeepSeek (hybrid), LM Studio, Ollama & 9 AI chat clients to Freefall Computer Use in 60 seconds.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "freefall-anywhere": "./bin/freefall-anywhere.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "freefall",
+    "openai-skydive",
+    "computer-use",
+    "mcp",
+    "macos",
+    "windows",
+    "kimi",
+    "deepseek",
+    "qwen-vl",
+    "glm-4v",
+    "lm-studio",
+    "cherry-studio",
+    "antigravity",
+    "claude-code",
+    "cursor"
+  ],
+  "homepage": "https://shortscutai.com/calculators/freefall-mcp-config-generator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rhinorescuejason-cpu/freefall-anywhere.git"
+  }
+}
