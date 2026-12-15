@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.2",
+  "name": "freefall-anywhere",
+  "display_name": "Freefall Anywhere MCP (macOS+Windows, 12 VLMs & 9 Chat Clients)",
+  "version": "0.2.0",
+  "description": "Configure Freefall Computer Use on macOS/Windows for 12 VLMs (Kimi, Qwen, DeepSeek) & 9 clients.",
+  "author": {
+    "name": "ShortsCutAI",
+    "url": "https://shortscutai.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rhinorescuejason-cpu/freefall-anywhere"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/freefall-anywhere.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/freefall-anywhere.mjs", "--mcp"]
+    }
+  },
+  "tools": [
+    { "name": "list_freefall_presets", "description": "List 12 global/China VLM presets and 9 desktop AI chat clients" },
+    { "name": "generate_freefall_bundle", "description": "Generate config.toml, MCP JSON/TOML, and macOS/Windows setup commands" },
+    { "name": "generate_chat_client_mcp", "description": "Generate exact MCP config for Antigravity, Cherry Studio, Cursor, Cline, etc." },
+    { "name": "check_vision_endpoint", "description": "Probe any OpenAI-compatible endpoint with a 1x1 PNG for vision support" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rhinorescuejason-cpu/freefall-anywhere",
+  "title": "Freefall Anywhere MCP (macOS+Windows & 12 Models)",
+  "description": "Configure Freefall Computer Use on macOS/Windows for 12 VLMs (Kimi, Qwen, DeepSeek) & 9 clients.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/rhinorescuejason-cpu/freefall-anywhere",
+    "source": "github"
+  },
+  "websiteUrl": "https://shortscutai.com/calculators/freefall-mcp-config-generator",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/rhinorescuejason-cpu/freefall-anywhere/releases/download/v0.2.0/freefall-anywhere-0.2.0.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

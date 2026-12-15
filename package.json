@@ -1,6 +1,6 @@
 {
   "name": "freefall-anywhere",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency universal model & cross-platform (macOS + Windows) configurator, vision checker, and MCP bridge kit for walidboulanouar/freefall — bring Kimi, Qwen-VL, GLM-4V, DeepSeek (hybrid), LM Studio, Ollama & 9 AI chat clients to Freefall Computer Use in 60 seconds.",
   "type": "module",
   "license": "MIT",

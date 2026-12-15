@@ -5,6 +5,7 @@ import path from 'node:path';
 import { CHAT_CLIENTS, MODEL_PRESETS } from '../src/presets.mjs';
 import { generateBundle, normalizeOs } from '../src/generators.mjs';
 import { checkVisionEndpoint } from '../src/vision_check.mjs';
+import { startMcpServer } from '../src/mcp-server.mjs';
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -27,9 +28,10 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`freefall-anywhere v0.1.0 — Universal macOS + Windows & Multi-Model Kit for walidboulanouar/freefall
+  console.log(`freefall-anywhere v0.2.0 — Universal macOS + Windows, Multi-Model CLI & MCP Server for walidboulanouar/freefall
 
 Usage:
+  node ./bin/freefall-anywhere.mjs --mcp
   node ./bin/freefall-anywhere.mjs list
   node ./bin/freefall-anywhere.mjs generate [--os macos|windows] [--provider lmstudio] [--client antigravity] [--model <id>] [--base-url <url>] [--freefall-dir <path>] [--json]
   node ./bin/freefall-anywhere.mjs write-config [--provider lmstudio] [--model <id>] [--base-url <url>] [--out <path>] [--force]
@@ -50,7 +52,12 @@ Examples:
 }
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
+  const rawArgs = process.argv.slice(2);
+  if (rawArgs.includes('--mcp') || rawArgs.length === 0) {
+    startMcpServer();
+    return;
+  }
+  const args = parseArgs(rawArgs);
   const cmd = args._[0] || 'help';
 
   if (cmd === 'help' || args.help || args.h) {

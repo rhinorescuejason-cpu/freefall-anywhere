@@ -90,3 +90,20 @@ test('CLI write-config enforces no-clobber unless --force is passed', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('MCP stdio mode responds to initialize, tools/list (4 tools), and tools/call', () => {
+  const reqs = [
+    JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } } }),
+    JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }),
+    JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'generate_freefall_bundle', arguments: { os: 'windows', providerId: 'kimi-cn', clientId: 'cherry-studio' } } }),
+  ].join('\n') + '\n';
+
+  const out = execFileSync(process.execPath, [BIN, '--mcp'], { input: reqs, encoding: 'utf8' });
+  const lines = out.trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(lines.length, 3);
+  assert.equal(lines[0].result.serverInfo.name, 'freefall-anywhere');
+  assert.equal(lines[1].result.tools.length, 4);
+  const payload = JSON.parse(lines[2].result.content[0].text);
+  assert.equal(payload.os, 'windows');
+  assert.match(payload.configToml, /api\.moonshot\.cn\/v1/);
+});

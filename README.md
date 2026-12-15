@@ -3,6 +3,7 @@
 > **Bring Computer Use (`walidboulanouar/freefall`) to macOS + Windows, 12+ Global & China Vision Models (Kimi, Qwen-VL, GLM-4V, SiliconFlow, DeepSeek Hybrid, LM Studio, Ollama, OpenRouter, Gemini, Claude, OpenAI), and 9 AI Chat Clients (Antigravity, Cherry Studio, ChatWise, Claude Desktop, Cursor, Windsurf, Cline, Claude Code, Codex) in 60 seconds.**
 
 [![CI](https://github.com/rhinorescuejason-cpu/freefall-anywhere/actions/workflows/ci.yml/badge.svg)](https://github.com/rhinorescuejason-cpu/freefall-anywhere/actions/workflows/ci.yml)
+[![Glama MCP Server](https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere/badges/score.svg)](https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 
@@ -114,6 +115,27 @@ node ./bin/freefall-anywhere.mjs check-vision --provider lmstudio --model qwen/q
 - [`ai-video-agent-skills`](https://github.com/rhinorescuejason-cpu/ai-video-agent-skills) — 35 Free MIT Agent Skills
 - [`video-qc-mcp`](https://github.com/rhinorescuejason-cpu/video-qc-mcp) · [`podcast-srt-mcp`](https://github.com/rhinorescuejason-cpu/podcast-srt-mcp) · [`astra-video-guard`](https://github.com/rhinorescuejason-cpu/astra-video-guard) · [`video-edl-nle-mcp`](https://github.com/rhinorescuejason-cpu/video-edl-nle-mcp) · [`video-contact-sheet-mcp`](https://github.com/rhinorescuejason-cpu/video-contact-sheet-mcp) · [`social-video-packager-mcp`](https://github.com/rhinorescuejason-cpu/social-video-packager-mcp) (**6/6 Glama A · 6/6 Official MCP Registry**)
 - [`shorts-explainer-kit`](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit) — 9:16 Safe-Zone HTML Explainer Scenes
+
+## Use as a Local Stdio MCP Server (`--mcp`)
+
+`freefall-anywhere` also runs as a zero-dependency local stdio MCP server (`node ./bin/freefall-anywhere.mjs --mcp`), exposing 4 tools to help any AI coding agent configure and verify Freefall Computer Use:
+
+| Tool | Description |
+| :--- | :--- |
+| `list_freefall_presets` | List all 12 global/China VLM & hybrid model presets and 9 desktop chat clients |
+| `generate_freefall_bundle` | Generate safe `config.toml`, MCP JSON/TOML, and macOS/Windows install steps |
+| `generate_chat_client_mcp` | Generate exact MCP client config for Antigravity, Cherry Studio, Cursor, Cline, etc. |
+| `check_vision_endpoint` | Probe any OpenAI-compatible endpoint with a 68-byte 1×1 PNG for vision support |
+
+```bash
+claude mcp add freefall-anywhere -- node /path/to/freefall-anywhere/bin/freefall-anywhere.mjs --mcp
+```
+
+## Glama MCP Server Listing
+
+<a href="https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere/badge" alt="Freefall Anywhere MCP server" />
+</a>
 
 ## License
 MIT © 2026 ShortsCutAI Contributors. Not affiliated with OpenAI or upstream Freefall maintainers.
