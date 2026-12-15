@@ -7,6 +7,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-rhinorescuejason-cpu-freefall-anywhere-cef795f5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-rhinorescuejason-cpu-freefall-anywhere-cef795f5)
+
 🌐 **Interactive Browser Config Generator (100% Client-Side, Zero Key Upload):** [shortscutai.com/calculators/freefall-mcp-config-generator](https://shortscutai.com/calculators/freefall-mcp-config-generator)  
 📖 **Freefall vs OpenAI Skydive Creator Review:** [shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators](https://shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators)
 
