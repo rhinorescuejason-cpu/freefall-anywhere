@@ -8,7 +8,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 
 🌐 **Interactive Browser Config Generator (100% Client-Side, Zero Key Upload):** [shortscutai.com/calculators/freefall-mcp-config-generator](https://shortscutai.com/calculators/freefall-mcp-config-generator)  
-📖 **Freefall vs OpenAI Skydive Creator Review:** [shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators](https://shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators)
+📖 **Freefall vs OpenAI Skydive Creator Review:** [shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators](https://shortscutai.com/compare/freefall-vs-openai-skydive-for-video-creators)  
+⚡ **Companion Reliability Patch & JEPA Vision Router (-87.5% Tokens, M4 Max Benchmarks):** [rhinorescuejason-cpu/freefall-jepa](https://github.com/rhinorescuejason-cpu/freefall-jepa) · [Full Benchmark Writeup](https://shortscutai.com/compare/freefall-jepa-vs-gemini-kimi-qwen-vl-macos-benchmarks)
 
 ---
 
