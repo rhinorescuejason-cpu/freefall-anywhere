@@ -3,6 +3,7 @@
 > **Bring Computer Use (`walidboulanouar/freefall`) to macOS + Windows, 12+ Global & China Vision Models (Kimi, Qwen-VL, GLM-4V, SiliconFlow, DeepSeek Hybrid, LM Studio, Ollama, OpenRouter, Gemini, Claude, OpenAI), and 9 AI Chat Clients (Antigravity, Cherry Studio, ChatWise, Claude Desktop, Cursor, Windsurf, Cline, Claude Code, Codex) in 60 seconds.**
 
 [![CI](https://github.com/rhinorescuejason-cpu/freefall-anywhere/actions/workflows/ci.yml/badge.svg)](https://github.com/rhinorescuejason-cpu/freefall-anywhere/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/rhinorescuejason-cpu/freefall-anywhere?style=social)](https://github.com/rhinorescuejason-cpu/freefall-anywhere/stargazers)
 [![Glama MCP Server](https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere/badges/score.svg)](https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
@@ -153,6 +154,10 @@ claude mcp add freefall-anywhere -- node /path/to/freefall-anywhere/bin/freefall
 <a href="https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere">
   <img width="380" height="200" src="https://glama.ai/mcp/servers/rhinorescuejason-cpu/freefall-anywhere/badge" alt="Freefall Anywhere MCP server" />
 </a>
+
+## Support
+
+If `freefall-anywhere` saved you setup time, please consider giving it a ⭐ on [GitHub](https://github.com/rhinorescuejason-cpu/freefall-anywhere) — it helps others discover the project!
 
 ## License
 MIT © 2026 ShortsCutAI Contributors. Not affiliated with OpenAI or upstream Freefall maintainers.
