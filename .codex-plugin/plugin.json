@@ -1,0 +1,33 @@
+{
+  "name": "freefall-anywhere",
+  "version": "0.2.0",
+  "description": "Zero-dependency local MIT MCP server, CLI & vision probe connecting walidboulanouar/freefall Computer Use to macOS + Windows, 12 vision models (Kimi, Qwen-VL, GLM-4V, DeepSeek Hybrid, LM Studio, Ollama, Gemini, Claude) and 9 desktop AI chat clients.",
+  "author": {
+    "name": "ShortsCutAI",
+    "url": "https://shortscutai.com"
+  },
+  "homepage": "https://shortscutai.com/calculators/freefall-mcp-config-generator",
+  "repository": "https://github.com/rhinorescuejason-cpu/freefall-anywhere",
+  "license": "MIT",
+  "keywords": ["codex", "mcp", "freefall", "computer-use", "kimi", "qwen-vl", "ollama", "lm-studio", "macos", "windows"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Freefall Anywhere",
+    "shortDescription": "Configure Freefall Computer Use for macOS/Windows, 12 vision models & 9 AI chat clients",
+    "longDescription": "Zero-dependency MIT local MCP server and CLI (Glama A, Official MCP Registry) with 4 tools: list_freefall_presets, generate_freefall_bundle (macOS + Windows), generate_chat_client_mcp (9 desktop clients), and check_vision_endpoint.",
+    "developerName": "ShortsCutAI",
+    "category": "Developer Tools",
+    "capabilities": ["12 vision model presets", "macOS and Windows config generation", "9 AI chat client MCP configs", "Live vision endpoint probe"],
+    "websiteURL": "https://shortscutai.com/calculators/freefall-mcp-config-generator",
+    "supportURL": "https://github.com/rhinorescuejason-cpu/freefall-anywhere/issues",
+    "privacyPolicyURL": "https://github.com/rhinorescuejason-cpu/freefall-anywhere/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/rhinorescuejason-cpu/freefall-anywhere/blob/main/LICENSE",
+    "defaultPrompt": [
+      "List all 12 supported Freefall Computer Use vision model presets and their speed/cost tradeoffs.",
+      "Generate a macOS or Windows Freefall config.toml bundle for LM Studio or Qwen-VL without writing API keys to disk.",
+      "Generate the MCP JSON configuration for connecting Freefall to Cursor, Claude Desktop, or Codex."
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

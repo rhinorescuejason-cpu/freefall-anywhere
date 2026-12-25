@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "freefall-anywhere": {
+      "command": "npx",
+      "args": ["-y", "github:rhinorescuejason-cpu/freefall-anywhere", "--mcp"]
+    }
+  }
+}
